@@ -19,7 +19,16 @@ val requiredSigningKeys = listOf("storeFile", "storePassword", "keyAlias", "keyP
 val missingSigningKeys = requiredSigningKeys.filter {
     keystoreProperties.getProperty(it).isNullOrBlank()
 }
-val hasReleaseSigning = hasReleaseSigningFile && missingSigningKeys.isEmpty()
+val hasSigningValues = hasReleaseSigningFile && missingSigningKeys.isEmpty()
+// storeFile is documented as a path relative to the android/ directory
+// (for example android/app/upload-keystore.jks). Resolve it against the
+// Gradle root so it does not become android/app/app/upload-keystore.jks.
+val releaseStoreFile = if (hasSigningValues) {
+    rootProject.file(keystoreProperties.getProperty("storeFile"))
+} else {
+    null
+}
+val hasReleaseSigning = hasSigningValues && releaseStoreFile!!.exists()
 val isReleaseTask = gradle.startParameter.taskNames.any {
     it.contains("release", ignoreCase = true)
 }
@@ -27,11 +36,16 @@ val isReleaseTask = gradle.startParameter.taskNames.any {
 if (isReleaseTask && !hasReleaseSigning) {
     // Fail closed: never silently produce a debug-signed release artifact.
     throw GradleException(
-        if (!hasReleaseSigningFile) {
-            "Release signing is not configured. Copy android/key.properties.example to " +
-                "android/key.properties and provide your upload keystore."
-        } else {
-            "android/key.properties is missing required values: ${missingSigningKeys.joinToString()}"
+        when {
+            !hasReleaseSigningFile ->
+                "Release signing is not configured. Copy android/key.properties.example to " +
+                    "android/key.properties and provide your upload keystore."
+            missingSigningKeys.isNotEmpty() ->
+                "android/key.properties is missing required values: " +
+                    missingSigningKeys.joinToString()
+            else ->
+                "Release keystore not found at ${releaseStoreFile?.absolutePath}. " +
+                    "Check storeFile in android/key.properties; paths are relative to android/."
         },
     )
 }
@@ -65,7 +79,7 @@ android {
             create("release") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storeFile = releaseStoreFile
                 storePassword = keystoreProperties.getProperty("storePassword")
             }
         }

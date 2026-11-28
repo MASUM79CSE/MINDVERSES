@@ -68,11 +68,14 @@ Follow `DATA_SAFETY.md` to complete the Data Safety section:
    - Profanity: None
    - Hate Speech: None
    - Legal: None
-3. Submit for rating (rated "Everyone")
+3. Submit for rating (content rating "Everyone")
+4. Set **Target audience** to **13+**; the app is a general-audience puzzle game, not directed to children under 13.
 
-## Step 6: Set Up In-App Products (Optional)
+## Step 6: Set Up In-App Products (Not Applicable)
 
-If you want to offer in-app purchases:
+MINDVERSE currently has no in-app purchases. Do not create products for this release.
+
+If in-app purchases are added in a future release:
 
 1. Navigate to Monetize → In-app products
 2. Create product types:
@@ -143,7 +146,7 @@ If you want to offer in-app purchases:
 
 1. **Host privacy policy:** Upload `PRIVACY_POLICY.md` to a public URL (GitHub Pages, Google Sites, etc.)
 2. **Create graphics:** Design app icon, feature graphic, and capture screenshots
-3. **Build release:** Add Windows Security exclusion and build signed release APK
+3. **Build release:** Use the verified signed AAB at `build/app/outputs/bundle/release/app-release.aab` (rebuild with `flutter build appbundle --release` if needed)
 4. **Create Play Console account:** Register as a Google Play developer
 5. **Complete listing:** Copy content from `PLAY_STORE_LISTING.md` to Play Console
 6. **Upload and publish:** Follow steps 7-8 above
@@ -153,4 +156,4 @@ If you want to offer in-app purchases:
 - **Privacy policy URL:** Google Play requires a publicly accessible privacy policy. Host the `PRIVACY_POLICY.md` content on any web service.
 - **Physical address:** Google Play requires a physical address for the developer contact. Provide this in Play Console.
 - **In-app purchases:** The app currently does not implement Google Play Billing Library. If you want to offer IAPs, this needs to be implemented first.
-- **Release signing:** The keystore is configured but the release build verification is pending due to Windows Security policy. Add the Flutter SDK directory to Windows Security exclusions to complete the build.
+- **Release signing:** Verified. The release APK is signed by `CN=MINDVERSE Upload Key` and passes 16 KB `zipalign` validation. Keep `android/key.properties` and the keystore backed up. Local debug device runs still need a Windows Security exclusion for the Flutter engine folder because Application Control blocks `impellerc.exe`.

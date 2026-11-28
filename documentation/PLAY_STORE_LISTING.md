@@ -75,9 +75,9 @@ MINDVERSE respects your privacy:
 • No tracking or analytics
 • Your game progress stays on your device
 
-🎁 IN-APP PURCHASES
+🎁 NO HIDDEN COSTS
 
-Optional in-app purchases are available for additional content and features. All core gameplay is accessible without purchases.
+All gameplay content is available without payment. MINDVERSE currently has no in-app purchases, subscriptions, or paid content.
 
 📱 COMPATIBILITY
 
@@ -100,7 +100,7 @@ Think. Solve.
 
 ## Content Rating
 
-**Target audience:** Everyone
+**Target audience:** 13+ (general audience; not directed to children)
 
 **Violence & Gore:** None  
 **Drug Reference:** None  
@@ -184,8 +184,8 @@ Think. Solve.
 
 | Question | Answer |
 |----------|--------|
-| Does your app offer in-app purchases? | **Yes** |
-| Are in-app purchases refundable? | Governed by Google Play refund policy |
+| Does your app offer in-app purchases? | **No** |
+| Are in-app purchases refundable? | Not applicable (no purchases) |
 
 ## Tags (Up to 10)
 

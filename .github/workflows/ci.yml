@@ -35,3 +35,31 @@ jobs:
 
       - name: Run Unit & Widget Test Suite
         run: flutter test --timeout 45s
+
+  ios-build:
+    name: iOS Release Build (no codesign)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Show Xcode Version
+        run: xcodebuild -version
+
+      - name: Enable Swift Package Manager
+        run: flutter config --enable-swift-package-manager
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Unsigned iOS Release
+        run: flutter build ios --release --no-codesign
+

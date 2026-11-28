@@ -5,6 +5,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### [Release hardening] - 2026-11-24
+#### Added
+- iOS App Store readiness: bundled `PrivacyInfo.xcprivacy` with UserDefaults reason `CA92.1`, export-compliance/category metadata, Swift Package Manager macOS CI job, `ExportOptions.plist.example`, and `IOS_GAP_REGISTER.md`.
+- Store compliance documents aligned to a 13+ general audience with **no in-app purchases**; privacy policy HTML and markdown synchronized for Apple App Privacy and Google Play Data Safety.
+- Play Store AAB built and signed alongside the release APK.
+
+#### Fixed
+- Release signing now resolves `storeFile` from `android/` and fails closed if the keystore is missing, preventing `android/app/app/...` path errors.
+- Local `android/key.properties` credentials corrected for the existing upload keystore.
+- Accessibility suite now passes 6/6; level select/hub remain overflow-free at 320 px and 1.5× text.
+
+#### Verified
+- `flutter analyze`: no issues. `flutter test`: 198 passed, 0 failed.
+- APK/AAB signed by `CN=MINDVERSE Upload Key`; 16 KB `zipalign` verification successful.
+- All 19 iOS icon assets present; 1024×1024 icon has no alpha channel.
+
 ### [Phase 4] - 2026-11-22
 #### Added
 - Implemented complete domain model layer: `PlayerProfile`, `LevelResult`, `CoinTransaction`, `Achievement`, `DailyChallenge` (all immutable, JSON-serializable).

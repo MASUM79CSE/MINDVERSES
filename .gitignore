@@ -49,5 +49,8 @@ app.*.map.json
 /android/app/*.jks
 /android/app/*.keystore
 
+# iOS export options may contain team-specific values
+/ios/ExportOptions.plist
+
 # Widget Preview related
 .widget_preview/

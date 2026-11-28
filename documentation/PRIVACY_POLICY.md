@@ -27,24 +27,25 @@ MINDVERSE is an **offline-first puzzle game**. We do **not** collect, store, or 
 The App stores the following information **only on your device**:
 
 - **Game progress:** Your completed levels, scores, stars, and unlocks.
-- **In-app purchases:** Records of purchases made through Google Play to restore your entitlements.
-- **Settings:** Your preferred language, theme, and accessibility settings.
+- **Settings:** Your preferred theme and accessibility settings.
 - **Daily challenges:** Your daily challenge completion history and streak data.
 
 This data is stored locally on your device and is **not transmitted** to any server or third party. You can delete this data at any time by clearing the App's data in your device settings or using the "Reset All Progress" feature within the App.
 
 ## In-App Purchases
 
-MINDVERSE offers optional in-app purchases through Google Play. When you make a purchase:
+MINDVERSE currently does **not** offer in-app purchases, subscriptions, or paid content. All gameplay content is available without payment.
 
-- Google processes the payment and provides a receipt to the App.
-- The App stores a local record of your purchase to restore your entitlements.
-- No payment information is collected or stored by us.
-- Google's Privacy Policy (https://policies.google.com/privacy) governs how Google handles your payment data.
+If in-app purchases are added in a future version, they would be processed by Google Play on Android or Apple's App Store on iOS. The store provider would process the payment and provide a receipt to the App; we would not collect or store payment information. This policy would be updated before any such feature is released.
+
+## Platform Stores
+
+- **Android:** Google Play's Privacy Policy (https://policies.google.com/privacy) governs Google Play services.
+- **iOS/iPadOS:** Apple's Privacy Policy (https://www.apple.com/legal/privacy/) governs App Store services.
 
 ## Children's Privacy
 
-MINDVERSE is rated **Everyone** and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If we become aware that we have inadvertently received personal data from a child under 13, we will take steps to delete such information.
+MINDVERSE is intended for a general audience aged 13 and over and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If we become aware that we have inadvertently received personal data from a child under 13, we will take steps to delete such information.
 
 ## Changes to This Privacy Policy
 
@@ -73,6 +74,7 @@ Discord: mir_masum
 
 This Privacy Policy is designed to comply with:
 - Google Play Data Safety requirements
+- Apple App Store App Privacy requirements
 - General Data Protection Regulation (GDPR)
 - California Consumer Privacy Act (CCPA)
 - Children's Online Privacy Protection Act (COPPA)

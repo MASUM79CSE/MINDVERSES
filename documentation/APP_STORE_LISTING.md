@@ -107,5 +107,6 @@ Start training your brain today. Download MINDVERSE and test your puzzle-solving
 
 * **Primary Category:** Games → Puzzle
 * **Secondary Category:** Games → Strategy
-* **Content Rating:** 4+ (Contains no objectionable content, no user interaction, no location sharing, no data collection)
+* **Age Rating:** 13+ (general audience; no objectionable content, no user interaction, no location sharing, no data collection)
+* **In-App Purchases:** None
 * **License Agreement:** Standard EULA

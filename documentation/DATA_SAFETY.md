@@ -47,19 +47,20 @@ MINDVERSE currently uses **no third-party services**:
 - ❌ No cloud sync services
 - ❌ No social media integrations
 
-**Note:** If in-app purchases are enabled via Google Play Billing Library, Google Play handles payment processing. No payment data is collected by the app.
+**Note:** MINDVERSE has no in-app purchases in this release, so no payment or purchase data is processed. If purchases are added later, Google Play handles payment processing and no payment data would be collected by the app.
 
 ## Contact Information for Data Safety Questions
 
 **Developer:** Mir Md. Masum  
 **Email:** mirmasum@mail.com  
-**Privacy Policy URL:** (Provide the hosted URL of the Privacy Policy)
+**Privacy Policy URL:** `https://masum79cse.github.io/MINDVERSES/privacy.html`  
+**Target audience:** 13+ (general audience; not directed to children)
 
 ## Compliance Notes
 
 - **GDPR:** Compliant — no personal data collected.
 - **CCPA:** Compliant — no personal data collected.
-- **COPPA:** Compliant — no data collected from children.
+- **COPPA:** Compliant — app is intended for users aged 13+ and collects no data from children.
 - **Google Play Policies:** Compliant — offline app with no data collection.
 
 ## Hosting the Privacy Policy
