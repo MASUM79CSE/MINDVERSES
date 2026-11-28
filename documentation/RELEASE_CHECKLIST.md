@@ -1,8 +1,8 @@
 # MINDVERSE — Release Checklist
 
 **Version:** 1.0.0+1  
-**Last updated:** November 23, 2026  
-**Status:** Ready for manual release steps
+**Last updated:** November 24, 2026  
+**Status:** Android automation complete; iOS and store-console steps require macOS/Apple account
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### Code Quality
 - [x] `flutter analyze` — **No issues found**
-- [x] `flutter test` — **191 tests passed, 0 failed**
+- [x] `flutter test` — **198 tests passed, 0 failed** (2026-11-24)
 - [x] All 7 games implemented and tested
 - [x] Transactional persistence with Sembast
 - [x] Idempotent completion and reward system
@@ -19,12 +19,17 @@
 - [x] Hint tracking and best-score preservation
 - [x] 90 campaign levels across 7 games
 - [x] Accessibility overflow fixes applied
+- [x] Accessibility widget suite passes 6/6 (semantics, 320 px at 1.5x text, hub/level select)
+- [x] About MINDVERSE & Developer Profile section (Mir Md. Masum, email copy, Instagram, Discord, bio) embedded inline in SettingsScreen and registered at route `/about`
 
 ### App Assets
 - [x] App icon source (1024×1024 PNG) — `assets/icons/app_icon.png`
 - [x] Android launcher icons generated via `flutter_launcher_icons`
-- [x] iOS launcher icons generated in `ios/Runner/Assets.xcassets/AppIcon.appiconset` (App Store compliant, no alpha channel)
+- [x] iOS launcher icons generated in `ios/Runner/Assets.xcassets/AppIcon.appiconset` (19 entries, all files present, 1024×1024 icon has no alpha)
 - [x] Play Store feature graphic (1024×500 PNG) — `assets/images/feature_graphic.png`
+- [x] iOS privacy manifest `ios/Runner/PrivacyInfo.xcprivacy` bundled in the Runner target with UserDefaults reason `CA92.1`
+- [x] Branded iOS launch screen: transparent MINDVERSE logo at 1x/2x/3x with light/dark background color asset
+- [x] iOS export-compliance key (`ITSAppUsesNonExemptEncryption = false`) and puzzle-games category set in `Info.plist`
 
 ### Desktop Configuration (Windows & macOS)
 - [x] Windows window title updated to `MINDVERSE` (`windows/runner/main.cpp`)
@@ -34,8 +39,11 @@
 
 ### Release Signing
 - [x] Production keystore generated at `android/app/upload-keystore.jks`
-- [x] `android/key.properties` configured with credentials
-- [x] `build.gradle.kts` signing config updated
+- [x] `android/key.properties` configured with credentials (gitignored)
+- [x] `build.gradle.kts` signing config updated with fail-closed checks
+- [x] Release APK signed by `CN=MINDVERSE Upload Key`; SHA-256 `7fd7d153…eef4933`
+- [x] Play Store AAB built and signed: `build/app/outputs/bundle/release/app-release.aab` (50.3 MB)
+- [x] 16 KB page-size alignment verified: `zipalign -c -P 16 -v 4` → **Verification successful** (2026-11-24)
 
 ### Device Verification
 - [x] OPPO CPH2269, Android 11, MediaTek mt6765
@@ -67,14 +75,16 @@
 **Privacy Policy URL:** `https://masum79cse.github.io/MINDVERSES/privacy.html`
 
 ### 2. Release Build Verification
-Windows Security is blocking the Flutter compiler. Add the exclusion:
+✅ **Release APK verified.** `flutter build apk --release` succeeds, the APK is signed by `CN=MINDVERSE Upload Key`, and 16 KB alignment passes.
+
+⚠️ **Debug device runs are still blocked** by Windows Application Control blocking `impellerc.exe`. To restore debug/run support:
 
 1. Open **Windows Security** → **Virus & threat protection** → **Manage settings**
 2. Scroll to **Exclusions** → **Add or remove exclusions**
 3. Click **Add an exclusion** → **Folder**
 4. Add: `C:\Users\Corbi\develop\flutter\bin\cache\artifacts\engine\windows-x64`
-5. Then run: `flutter build apk --release`
-6. Verify: `apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk`
+5. Then run: `flutter run` on device `A009P`
+6. Re-verify signing with: `apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk`
 
 ### 3. Play Store Screenshots
 Capture at least 2 phone screenshots (recommended: 8):
@@ -103,12 +113,31 @@ Capture at least 2 phone screenshots (recommended: 8):
 3. Create new app → Select "Game" → Enter name "MINDVERSE: Brain Puzzles"
 4. Complete store listing using `PLAY_STORE_LISTING.md`
 5. Complete Data Safety using `DATA_SAFETY.md`
-6. Complete content rating questionnaire (all "None" → rated "Everyone")
+6. Complete content rating questionnaire (all "None" → content rating "Everyone") and set target audience to **13+**
 7. Upload release APK/AAB
 8. Create production release
 
 ### 5. App Icon Design
 ✅ App icon redesigned with a professional puzzle piece motif. Android launcher icons regenerated. For further polish, consider hiring a designer or using Canva/Photoshop for a custom illustration.
+
+### 6. Apple App Store Setup (macOS + Apple Developer account required)
+1. Register the App ID `com.mindverse.app` in the Apple Developer Portal.
+2. On macOS with Xcode 15+, open `ios/Runner.xcworkspace`, select the **Runner** target → **Signing & Capabilities**, choose your Team, and keep automatic signing enabled.
+3. Build an unsigned validation archive:
+   ```bash
+   flutter config --enable-swift-package-manager
+   flutter pub get
+   flutter build ios --release --no-codesign
+   ```
+4. Copy `ios/ExportOptions.plist.example` to `ios/ExportOptions.plist`, set your `teamID`, then build the signed IPA:
+   ```bash
+   flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+   ```
+5. Create the App Store Connect record, complete App Privacy as **No Data Collected**, set age rating **13+**, and confirm **no in-app purchases**.
+6. Capture mandatory screenshots: iPhone 6.9" (1320×2868), iPhone 6.5" (1242×2688), iPad 13" (2064×2752), and/or iPad 12.9" (2048×2732).
+7. Upload to TestFlight, run internal testing, then submit for review.
+
+See `documentation/APP_STORE_GUIDE.md` and `documentation/IOS_GAP_REGISTER.md`.
 
 ---
 
