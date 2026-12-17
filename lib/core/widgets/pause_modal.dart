@@ -10,6 +10,7 @@ class PauseModal extends StatelessWidget {
   final VoidCallback onRestart;
   final VoidCallback onExit;
   final VoidCallback? onSettings;
+  final VoidCallback? onHowToPlay;
   final String gameTitle;
   final int levelNumber;
 
@@ -19,6 +20,7 @@ class PauseModal extends StatelessWidget {
     required this.onRestart,
     required this.onExit,
     this.onSettings,
+    this.onHowToPlay,
     required this.gameTitle,
     required this.levelNumber,
   });
@@ -31,6 +33,7 @@ class PauseModal extends StatelessWidget {
     required VoidCallback onRestart,
     required VoidCallback onExit,
     VoidCallback? onSettings,
+    VoidCallback? onHowToPlay,
   }) {
     return showDialog<void>(
       context: context,
@@ -51,6 +54,12 @@ class PauseModal extends StatelessWidget {
           onExit();
         },
         onSettings: onSettings,
+        onHowToPlay: onHowToPlay != null
+            ? () {
+                Navigator.of(ctx).pop();
+                onHowToPlay();
+              }
+            : null,
       ),
     );
   }
@@ -107,6 +116,15 @@ class PauseModal extends StatelessWidget {
               variant: AppButtonVariant.outline,
               onPressed: onRestart,
             ),
+            if (onHowToPlay != null) ...[
+              const SizedBox(height: 12),
+              AppButton(
+                label: 'How to Play',
+                icon: Icons.help_outline_rounded,
+                variant: AppButtonVariant.outline,
+                onPressed: onHowToPlay,
+              ),
+            ],
             if (onSettings != null) ...[
               const SizedBox(height: 12),
               AppButton(

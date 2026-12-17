@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_colors.dart';
-import 'app_typography.dart';
 
 /// Central theme builder for MINDVERSE.
 class AppTheme {
@@ -11,63 +10,15 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: AppColors.background,
-      colorScheme: ColorScheme.dark(
+      scaffoldBackgroundColor: AppColors.darkBackground,
+      colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,
         secondary: AppColors.secondary,
-        surface: AppColors.surface,
+        surface: AppColors.darkSurface,
         error: AppColors.stressCritical,
         onPrimary: AppColors.textInverse,
         onSecondary: AppColors.textInverse,
-        onSurface: AppColors.textPrimary,
-      ),
-      appBarTheme: AppBarTheme(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        titleTextStyle: AppTypography.titleLarge,
-        iconTheme: IconThemeData(color: AppColors.textPrimary),
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-      ),
-      cardTheme: CardThemeData(
-        color: AppColors.surfaceCard,
-        elevation: 4,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
-          side: BorderSide(color: AppColors.borderSubtle),
-        ),
-      ),
-      dividerTheme: DividerThemeData(
-        color: AppColors.borderSubtle,
-        thickness: 1,
-        space: 1,
-      ),
-      dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surfaceCard,
-        elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: const BorderRadius.all(Radius.circular(20)),
-          side: BorderSide(color: AppColors.borderSubtle),
-        ),
-      ),
-    );
-  }
-
-  static ThemeData get lightTheme {
-    // Secondary support for light mode
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      scaffoldBackgroundColor: const Color(0xFFF1F5F9),
-      colorScheme: const ColorScheme.light(
-        primary: Color(0xFF007A8A),
-        secondary: Color(0xFFD97706),
-        surface: Colors.white,
-        error: Color(0xFFDC2626),
-        onPrimary: Colors.white,
-        onSecondary: Colors.white,
-        onSurface: Color(0xFF0F172A),
+        onSurface: AppColors.darkTextPrimary,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -76,18 +27,84 @@ class AppTheme {
         titleTextStyle: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF0F172A),
+          letterSpacing: 0.1,
+          color: AppColors.darkTextPrimary,
         ),
-        iconTheme: IconThemeData(color: Color(0xFF0F172A)),
+        iconTheme: IconThemeData(color: AppColors.darkTextPrimary),
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+      ),
+      cardTheme: const CardThemeData(
+        color: AppColors.darkSurfaceCard,
+        elevation: 4,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(16)),
+          side: BorderSide(color: AppColors.darkBorderSubtle),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.darkBorderSubtle,
+        thickness: 1,
+        space: 1,
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.darkSurfaceCard,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+          side: BorderSide(color: AppColors.darkBorderSubtle),
+        ),
+      ),
+    );
+  }
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: AppColors.lightBackground,
+      colorScheme: const ColorScheme.light(
+        primary: AppColors.primary,
+        secondary: AppColors.secondary,
+        surface: AppColors.lightSurface,
+        error: AppColors.stressCritical,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onSurface: AppColors.lightTextPrimary,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.1,
+          color: AppColors.lightTextPrimary,
+        ),
+        iconTheme: IconThemeData(color: AppColors.lightTextPrimary),
         systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       cardTheme: const CardThemeData(
-        color: Colors.white,
+        color: AppColors.lightSurfaceCard,
         elevation: 2,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(16)),
-          side: BorderSide(color: Color(0xFFE2E8F0)),
+          side: BorderSide(color: AppColors.lightBorderSubtle),
+        ),
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.lightBorderSubtle,
+        thickness: 1,
+        space: 1,
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.lightSurfaceCard,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+          side: BorderSide(color: AppColors.lightBorderSubtle),
         ),
       ),
     );

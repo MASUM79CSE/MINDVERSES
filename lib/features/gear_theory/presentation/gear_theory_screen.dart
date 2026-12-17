@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/config/app_constants.dart';
 import '../../../app/router/route_paths.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/guidance/game_guidance_notifier.dart';
+import '../../../core/guidance/game_guidance_registry.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/game_guidance_overlay.dart';
 import '../../../core/widgets/pause_modal.dart';
 import '../../../core/widgets/star_display.dart';
 import '../domain/gear_level_factory.dart';
@@ -23,11 +27,16 @@ class GearTheoryScreen extends ConsumerWidget {
     final state = ref.watch(gearTheoryNotifierProvider(levelNumber));
     final notifier = ref.read(gearTheoryNotifierProvider(levelNumber).notifier);
 
+    final guidanceState = ref.watch(gameGuidanceNotifierProvider(AppConstants.gameGearTheory));
+    final guidanceNotifier = ref.read(gameGuidanceNotifierProvider(AppConstants.gameGearTheory).notifier);
+
     return PopScope(
       canPop: !state.isCompletionPending,
       child: Scaffold(
         backgroundColor: AppColors.background,
-        body: SafeArea(
+        body: Stack(
+          children: [
+            SafeArea(
           child: Column(
             children: [
               // Top HUD Bar
@@ -72,6 +81,11 @@ class GearTheoryScreen extends ConsumerWidget {
                       ),
                     ),
                     IconButton(
+                      icon: const Icon(Icons.help_outline_rounded, color: AppColors.gameGearTheory, size: 26),
+                      tooltip: 'How to Play',
+                      onPressed: guidanceNotifier.replayGuidance,
+                    ),
+                    IconButton(
                       icon: Icon(Icons.pause_circle_outline_rounded, color: AppColors.textPrimary, size: 28),
                       tooltip: 'Pause',
                       onPressed: state.isCompletionPending
@@ -85,6 +99,7 @@ class GearTheoryScreen extends ConsumerWidget {
                                 onResume: notifier.togglePause,
                                 onRestart: notifier.reset,
                                 onExit: () => context.go(RoutePaths.hub),
+                                onHowToPlay: guidanceNotifier.replayGuidance,
                               );
                             },
                     ),
@@ -219,9 +234,19 @@ class GearTheoryScreen extends ConsumerWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
+
+        // First-Time Guidance Overlay
+        if (guidanceState.isVisible)
+          GameGuidanceOverlay(
+            config: GameGuidanceRegistry.getConfig(AppConstants.gameGearTheory),
+            onCompleted: guidanceNotifier.completeGuidance,
+            onSkipped: guidanceNotifier.completeGuidance,
+          ),
+      ],
+    ),
+  ),
+);
+}
 
   Widget _buildCompletionPendingOverlay(GearTheoryState state, GearTheoryNotifier notifier) {
     return Container(

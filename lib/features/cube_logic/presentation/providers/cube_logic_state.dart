@@ -43,7 +43,8 @@ class CubeLogicState {
   });
 
   bool get canUndo => history.isNotEmpty && !isCompleted;
-  bool get isCompleted => isSolved || isFailed || isSavingCompletion || completionError != null;
+  bool get isCompletionPending => isSavingCompletion || completionError != null;
+  bool get isCompleted => isSolved || isFailed || isCompletionPending;
 
   CubeLogicState copyWith({
     int? levelNumber,

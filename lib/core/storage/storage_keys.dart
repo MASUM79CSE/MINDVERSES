@@ -8,6 +8,7 @@ class StorageKeys {
   static const String musicEnabled = 'mv_music_enabled';
   static const String hapticEnabled = 'mv_haptic_enabled';
   static const String themeMode = 'mv_theme_mode';
+  static String tutorialKey(String gameId) => 'mv_tutorial_seen_$gameId';
 
   // Document Storage Filenames
   static const String playerProfileFile = 'player_profile.json';

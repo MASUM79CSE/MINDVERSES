@@ -55,25 +55,29 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _copyToClipboard(String label, String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$label copied to clipboard!'),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('$label copied to clipboard!'),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   Future<void> _openUrl(String urlString) async {
     await Clipboard.setData(ClipboardData(text: urlString));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Opening link: $urlString'),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Opening link: $urlString'),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   Future<void> _confirmResetProgress() async {
@@ -193,7 +197,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       foregroundColor: AppColors.textSecondary,
                     ),
                     onSelectionChanged: (newSelection) {
-                      ref.read(themeModeProvider.notifier).setThemeMode(newSelection.first);
+                      ref
+                          .read(themeModeProvider.notifier)
+                          .setThemeMode(
+                            newSelection.first,
+                            MediaQuery.platformBrightnessOf(context),
+                          );
                     },
                   ),
                 ],
@@ -330,6 +339,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: Text('mirmasum@mail.com', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Copy',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _copyToClipboard('Email', 'mirmasum@mail.com'),
@@ -342,6 +352,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: Text('@mirmd_masum', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Open',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _openUrl('https://www.instagram.com/mirmd_masum/'),
@@ -354,6 +365,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: Text('mir_masum', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Copy',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _copyToClipboard('Discord handle', 'mir_masum'),

@@ -38,13 +38,13 @@ class AppCard extends StatelessWidget {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Colors.white.withValues(alpha: 0.1),
-          Colors.white.withValues(alpha: 0.03),
+          Colors.white.withValues(alpha: AppColors.isDark ? 0.1 : 0.65),
+          Colors.white.withValues(alpha: AppColors.isDark ? 0.03 : 0.35),
         ],
       ),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.3),
+          color: Colors.black.withValues(alpha: AppColors.isDark ? 0.3 : 0.08),
           blurRadius: 16,
           offset: const Offset(0, 6),
         ),

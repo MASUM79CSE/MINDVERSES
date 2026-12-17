@@ -30,7 +30,7 @@ class GlassContainer extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         boxShadow: boxShadow ?? [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
+            color: Colors.black.withValues(alpha: AppColors.isDark ? 0.25 : 0.08),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),

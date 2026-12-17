@@ -55,12 +55,7 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   }
 
   void _updateAppColors(ThemeMode mode, [Brightness? platformBrightness]) {
-    final isDark = switch (mode) {
-      ThemeMode.dark => true,
-      ThemeMode.light => false,
-      ThemeMode.system => (platformBrightness ?? Brightness.dark) == Brightness.dark,
-    };
-    AppColors.isDark = isDark;
+    AppColors.syncWithTheme(mode, platformBrightness);
   }
 }
 

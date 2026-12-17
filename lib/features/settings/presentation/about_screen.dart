@@ -14,26 +14,30 @@ class AboutScreen extends StatelessWidget {
   Future<void> _copyToClipboard(BuildContext context, String label, String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$label copied to clipboard!'),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('$label copied to clipboard!'),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   Future<void> _openUrl(BuildContext context, String urlString) async {
     // For safety and robustness across platforms, copy to clipboard as fallback or launch
     await Clipboard.setData(ClipboardData(text: urlString));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Opening link: $urlString'),
-        duration: const Duration(seconds: 2),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Opening link: $urlString'),
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   @override
@@ -191,6 +195,7 @@ class AboutScreen extends StatelessWidget {
                     subtitle: Text('mirmasum@mail.com', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Copy',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _copyToClipboard(context, 'Email', 'mirmasum@mail.com'),
@@ -203,6 +208,7 @@ class AboutScreen extends StatelessWidget {
                     subtitle: Text('@mirmd_masum', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Open',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _openUrl(context, 'https://www.instagram.com/mirmd_masum/'),
@@ -215,6 +221,7 @@ class AboutScreen extends StatelessWidget {
                     subtitle: Text('mir_masum', style: AppTypography.bodyMedium),
                     trailing: AppButton(
                       label: 'Copy',
+                      width: 96,
                       height: 36,
                       variant: AppButtonVariant.outline,
                       onPressed: () => _copyToClipboard(context, 'Discord handle', 'mir_masum'),
